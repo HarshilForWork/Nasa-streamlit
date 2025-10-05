@@ -1,0 +1,164 @@
+{
+  "timestamp": "2025-10-05T12:52:25.530817Z",
+  "config": {
+    "data_path": "data/unified_exoplanets_final_imputed.csv",
+    "seed": 42,
+    "top_k": 8,
+    "corr_thr": 0.95,
+    "test_split": 0.2,
+    "cv": 5,
+    "scoring": "roc_auc"
+  },
+  "data": {
+    "total_samples": 15886,
+    "labeled_samples": 8367,
+    "confirmed_ratio": 0.32795506155133264,
+    "test_samples": 1674,
+    "train_samples": 6693,
+    "resampled_samples": 8996
+  },
+  "features": {
+    "original_count": 17,
+    "filtered_count": 16,
+    "selected_count": 8,
+    "selected_features": [
+      "transit_epoch_bjd",
+      "transit_depth_ppm",
+      "equilibrium_temp_k",
+      "impact_parameter",
+      "stellar_teff_k",
+      "stellar_mass_msun",
+      "stellar_logg",
+      "radius_ratio_est"
+    ],
+    "feature_scores": [
+      487.05202762161474,
+      317.0166016834709,
+      656.693470711484,
+      571.6785509225432,
+      284.2760568038368,
+      220.4534891979738,
+      236.4251229300978,
+      547.1094224644813
+    ]
+  },
+  "resampling": {
+    "method": "RandomOverSampler",
+    "original_size": 6693,
+    "resampled_size": 8996
+  },
+  "tuning": {
+    "best_params": {
+      "rf": {
+        "max_depth": 10,
+        "max_features": 0.7,
+        "min_samples_leaf": 2,
+        "min_samples_split": 4,
+        "n_estimators": 120
+      },
+      "gb": {
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_samples_split": 8,
+        "n_estimators": 120,
+        "subsample": 0.8
+      },
+      "svm": {
+        "C": 0.5,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "lr": {
+        "C": 0.5,
+        "penalty": "l1",
+        "solver": "liblinear"
+      }
+    },
+    "cv_scores": {
+      "rf": {
+        "params": {
+          "max_depth": 10,
+          "max_features": 0.7,
+          "min_samples_leaf": 2,
+          "min_samples_split": 4,
+          "n_estimators": 120
+        },
+        "train": 0.9804998912181941,
+        "val": 0.9659722150812288,
+        "gap": 0.014527676136965373
+      },
+      "gb": {
+        "params": {
+          "learning_rate": 0.06,
+          "max_depth": 5,
+          "min_samples_split": 8,
+          "n_estimators": 120,
+          "subsample": 0.8
+        },
+        "train": 0.9836230527050296,
+        "val": 0.9662596020269435,
+        "gap": 0.01736345067808609
+      },
+      "svm": {
+        "params": {
+          "C": 0.5,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "train": 0.9448151989281566,
+        "val": 0.9431553245718837,
+        "gap": 0.0016598743562729057
+      },
+      "lr": {
+        "params": {
+          "C": 0.5,
+          "penalty": "l1",
+          "solver": "liblinear"
+        },
+        "train": 0.8369868238407129,
+        "val": 0.8364285296419892,
+        "gap": 0.0005582941987236634
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8763440860215054,
+    "f1": 0.8226221079691517,
+    "precision": 0.7766990291262136,
+    "recall": 0.8743169398907104,
+    "roc_auc": 0.9541793159279498,
+    "avg_precision": 0.9083582410687961,
+    "log_loss": 0.2906548081925372
+  },
+  "train_metrics": {
+    "accuracy": 0.9308232481697296,
+    "f1": 0.9016358614828978,
+    "precision": 0.8447452229299363,
+    "recall": 0.966742596810934,
+    "roc_auc": 0.9811757389515562,
+    "avg_precision": 0.9555999126071792,
+    "log_loss": 0.17646708710137074
+  },
+  "artifacts": {
+    "pipeline.pkl": {
+      "path": "b:\\Akshat\\GIT and projects\\NASA_SapceApps\\SpaceApps_VERSION2\\models\\pipeline.pkl",
+      "size_bytes": 8752635
+    },
+    "selected_features.pkl": {
+      "path": "b:\\Akshat\\GIT and projects\\NASA_SapceApps\\SpaceApps_VERSION2\\models\\selected_features.pkl",
+      "size_bytes": 167
+    }
+  },
+  "requirements": [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "shap",
+    "imbalanced-learn"
+  ],
+  "python_version": "3.10.11",
+  "model_version": "Akshat-20251005T125225Z",
+  "git_branch": "Akshat",
+  "metadata_last_updated": "2025-10-05T12:52:25.572632"
+}
